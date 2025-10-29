@@ -1,0 +1,257 @@
+/* === GLOBAL STYLES === */
+* {
+    margin: 0; /* Reset margin */
+    padding: 0; /* Reset padding */
+    box-sizing: border-box; /* Padding & border masuk ke width/height */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font modern */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradient ungu */
+    min-height: 100vh; /* Tinggi minimal 1 layar penuh */
+    padding: 40px 20px; /* Ruang atas-bawah 40px, kiri-kanan 20px */
+}
+
+.container {
+    max-width: 1200px; /* Lebar maksimal 1200px */
+    margin: 0 auto; /* Center horizontal */
+}
+
+.section {
+    background: white; /* Background putih */
+    border-radius: 16px; /* Sudut melengkung */
+    padding: 40px; /* Ruang dalam 40px */
+    margin-bottom: 40px; /* Jarak antar section 40px */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); /* Bayangan untuk kedalaman */
+}
+
+.section-title {
+    font-size: 24px; /* Ukuran font 24px */
+    color: #1e293b; /* Warna gelap */
+    margin-bottom: 24px; /* Jarak bawah 24px */
+    text-align: center; /* Text di tengah */
+    font-weight: 600; /* Semi-bold */
+}
+
+/* === TUGAS 1: ALERT INFO === */
+.alert {
+    position: relative; /* Jadi parent untuk tombol absolute */
+    background: #e0f2fe; /* Biru muda */
+    border: 1px solid #38bdf8; /* Border biru 1px */
+    border-radius: 12px; /* Sudut melengkung */
+    padding: 16px 48px 16px 16px; /* Kanan 48px buat tombol X */
+    box-shadow: 0 2px 8px rgba(56, 189, 248, 0.15); /* Shadow lembut */
+    transition: all 0.3s ease; /* Animasi smooth 0.3 detik */
+}
+
+.alert p {
+    color: #075985; /* Biru gelap */
+    font-size: 15px; /* Ukuran font 15px */
+    line-height: 1.6; /* Jarak antar baris 1.6x */
+    margin: 0; /* Hilangkan margin */
+}
+
+.alert .close {
+    position: absolute; /* Posisi absolut di pojok */
+    top: 50%; /* Dari atas 50% */
+    right: 12px; /* Dari kanan 12px */
+    transform: translateY(-50%); /* Center vertikal sempurna */
+    background: transparent; /* Background transparan */
+    border: none; /* Hilangkan border */
+    font-size: 24px; /* Ukuran X besar */
+    color: #0284c7; /* Warna biru */
+    cursor: pointer; /* Cursor pointer */
+    width: 32px; /* Lebar 32px */
+    height: 32px; /* Tinggi 32px */
+    border-radius: 6px; /* Sudut melengkung */
+    display: flex; /* Flexbox untuk centering */
+    align-items: center; /* Center vertikal */
+    justify-content: center; /* Center horizontal */
+    transition: background 0.3s ease; /* Animasi background */
+}
+
+.alert .close:hover {
+    background: #bae6fd; /* Background muncul saat hover */
+}
+
+.alert.hidden {
+    display: none; /* Sembunyikan element */
+}
+
+/* === TUGAS 2: PROFILE CARD === */
+.profile-card {
+    display: flex; /* Aktifkan flexbox */
+    flex-direction: column; /* Susun vertikal */
+    align-items: center; /* Center horizontal */
+    background: white; /* Background putih */
+    border-radius: 16px; /* Sudut melengkung */
+    padding: 32px; /* Ruang dalam 32px */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Shadow lembut */
+    max-width: 300px; /* Lebar maksimal 300px */
+    margin: 0 auto; /* Center horizontal */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animasi transform & shadow */
+}
+
+.profile-card:hover {
+    transform: scale(1.05); /* Membesar 5% */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); /* Shadow lebih besar */
+}
+
+.avatar {
+    position: relative; /* Parent untuk badge */
+    margin-bottom: 20px; /* Jarak bawah 20px */
+}
+
+.avatar img {
+    width: 120px; /* Lebar 120px */
+    height: 120px; /* Tinggi 120px */
+    border-radius: 50%; /* Bikin bulat sempurna */
+    object-fit: cover; /* Crop foto proporsional */
+    border: 4px solid #e0e7ff; /* Border ungu muda 4px */
+}
+
+.badge {
+    position: absolute; /* Posisi absolut di pojok foto */
+    top: 0; /* Dari atas 0px */
+    right: 0; /* Dari kanan 0px */
+    background: #22c55e; /* Hijau untuk active */
+    color: white; /* Text putih */
+    padding: 4px 10px; /* Ruang dalam badge */
+    border-radius: 12px; /* Sudut melengkung (pill shape) */
+    font-size: 11px; /* Font kecil */
+    font-weight: 600; /* Semi-bold */
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3); /* Shadow hijau */
+}
+
+.profile-card h3 {
+    font-size: 22px; /* Ukuran font nama */
+    color: #1e293b; /* Warna gelap */
+    margin-bottom: 6px; /* Jarak ke jabatan */
+}
+
+.profile-card p {
+    color: #64748b; /* Abu-abu */
+    font-size: 14px; /* Font lebih kecil */
+}
+
+/* === TUGAS 3: PRICING CARDS === */
+.pricing {
+    display: flex; /* Layout horizontal */
+    gap: 24px; /* Jarak antar card 24px */
+    justify-content: center; /* Center horizontal */
+    flex-wrap: wrap; /* Wrap ke bawah di layar kecil */
+}
+
+.plan {
+    background: white; /* Background putih */
+    border: 2px solid #e2e8f0; /* Border abu 2px */
+    border-radius: 16px; /* Sudut melengkung */
+    padding: 32px 24px; /* Ruang dalam */
+    width: 280px; /* Lebar 280px */
+    display: flex; /* Flexbox */
+    flex-direction: column; /* Susun vertikal */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Shadow untuk depth */
+    transition: all 0.3s ease; /* Animasi smooth */
+}
+
+.plan:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); /* Shadow lebih besar */
+    transform: translateY(-4px); /* Naik 4px */
+}
+
+.plan.highlight {
+    border-color: #4f46e5; /* Border ungu */
+    transform: scale(1.05); /* Lebih besar 5% */
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%); /* Gradient lembut */
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.15); /* Shadow lebih menonjol */
+}
+
+.plan.highlight:hover {
+    transform: scale(1.08); /* Membesar 8% saat hover */
+}
+
+.plan h3 {
+    font-size: 24px; /* Ukuran font judul */
+    color: #1e293b; /* Warna gelap */
+    margin-bottom: 12px; /* Jarak ke harga */
+    text-align: center; /* Text tengah */
+}
+
+.plan .price {
+    font-size: 36px; /* Font besar untuk harga */
+    font-weight: 700; /* Bold */
+    color: #4f46e5; /* Warna ungu */
+    text-align: center; /* Text tengah */
+    margin-bottom: 24px; /* Jarak ke list */
+}
+
+.plan ul {
+    list-style: none; /* Hilangkan bullet */
+    margin-bottom: 28px; /* Jarak ke tombol */
+    flex-grow: 1; /* Ambil ruang sisa (tombol selalu di bawah) */
+}
+
+.plan ul li {
+    color: #475569; /* Abu gelap */
+    font-size: 14px; /* Ukuran font */
+    padding: 10px 0 10px 24px; /* Ruang + space untuk checkmark */
+    border-bottom: 1px solid #f1f5f9; /* Garis pemisah */
+    position: relative; /* Parent untuk checkmark */
+}
+
+.plan ul li:before {
+    content: "✓"; /* Simbol centang */
+    position: absolute; /* Posisi absolut */
+    left: 0; /* Dari kiri 0px */
+    color: #22c55e; /* Hijau */
+    font-weight: bold; /* Bold */
+}
+
+.plan ul li:last-child {
+    border-bottom: none; /* Hilangkan garis terakhir */
+}
+
+.plan button {
+    background: #4f46e5; /* Background ungu */
+    color: white; /* Text putih */
+    border: none; /* Hilangkan border */
+    padding: 14px 24px; /* Ruang dalam tombol */
+    border-radius: 10px; /* Sudut melengkung */
+    font-size: 15px; /* Ukuran font */
+    font-weight: 600; /* Semi-bold */
+    cursor: pointer; /* Cursor pointer */
+    transition: all 0.3s ease; /* Animasi smooth */
+    width: 100%; /* Full width */
+}
+
+.plan button:hover {
+    background: #4338ca; /* Ungu lebih gelap */
+    transform: translateY(-2px); /* Naik 2px */
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); /* Shadow muncul */
+}
+
+.plan.highlight button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradient ungu */
+}
+
+.plan.highlight button:hover {
+    background: linear-gradient(135deg, #5568d3 0%, #653a8a 100%); /* Gradient lebih gelap */
+}
+
+/* === RESPONSIVE - MOBILE === */
+@media (max-width: 768px) { /* Untuk layar max 768px */
+    .section {
+        padding: 24px; /* Kurangi padding */
+    }
+    .pricing {
+        flex-direction: column; /* Stack vertikal */
+        align-items: center; /* Center cards */
+    }
+    .plan {
+        width: 100%; /* Full width */
+        max-width: 320px; /* Max 320px */
+    }
+    .plan.highlight {
+        transform: scale(1); /* Reset scale (ukuran normal) */
+    }
+}
